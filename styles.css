@@ -11,10 +11,10 @@ body{margin:0;min-height:100svh;display:grid;place-items:center;padding:20px 14p
 .card-front img{display:block;width:100%;height:100%;object-fit:cover}
 .tap-label{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);padding:8px 13px;border-radius:30px;background:rgba(24,24,24,.82);color:white;font:700 10px/1 Arial,sans-serif;letter-spacing:.16em;white-space:nowrap}
 .card-back{transform:rotateY(180deg);padding:clamp(18px,5vw,34px);background:repeating-linear-gradient(0deg,transparent 0 31px,rgba(80,75,65,.055) 32px),#f7f4ed}
-.letter-paper{width:100%;height:100%;display:flex;flex-direction:column;align-items:flex-start;overflow:auto;padding:clamp(8px,2vw,18px);color:#302e2a;text-align:left}
+.letter-paper{position:relative;z-index:1;width:100%;height:100%;display:flex;flex-direction:column;align-items:flex-start;overflow:auto;padding:clamp(8px,2vw,18px);color:#302e2a;text-align:left;background:rgba(247,244,237,.91);border-radius:3px}
 .letter-date{margin-bottom:28px;font:12px/1.5 Arial,sans-serif;color:#777168}
-.letter-content{width:100%;white-space:pre-wrap;overflow-wrap:anywhere;font:clamp(16px,4.2vw,20px)/1.75 Georgia,"Times New Roman",serif}
-.signature{margin-top:28px;font:italic 18px/1.5 Georgia,serif}
+.letter-content{width:100%;white-space:pre-wrap;overflow-wrap:anywhere;font:clamp(20px,5.1vw,27px)/1.48 "Caveat","Segoe Print","Bradley Hand",cursive}
+.signature{margin-top:28px;font:clamp(22px,5.5vw,28px)/1.3 "Caveat","Segoe Print","Bradley Hand",cursive}
 .footer-note{margin-top:2px}
 .replay{border:1px solid #777168;border-radius:30px;padding:10px 16px;background:transparent;color:var(--ink);font:12px Arial,sans-serif;cursor:pointer}
 @media(prefers-reduced-motion:reduce){.card-inner{transition:none}}
