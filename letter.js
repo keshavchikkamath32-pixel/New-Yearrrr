@@ -6,7 +6,7 @@
 const CARD_LETTER = {
   date: "31 December 2026",
   body: `Hmm so "with this 2026 comes to an endd" 
-What a circle moment!! I still remember the way u texted a huge para and the way u were telling that u want to experience dozens of things in 2026 and what was like a bitter start for the end flipped and became the sweetest thing!! 
+What a circle moment!! I still remember the way u texted a huge para and the way u were telling that u want to experience dozens of things with me in 2026 and what was like a bitter start for the end flipped and became the sweetest thing!! 
 It's been such a beautiful year with so much literally so much than we ever thought a complete roller coaster filled with highs n lows... U may be wondering why do I use this phrase again n again it's because the most beautiful thing about us is that we still end up laughing and choosing each other no matter what !! And that is something more than asgatgwhusgc and to bring that fact I bring this phase again n again!! 
 But the year has been quite special because Mahakal called us !! And u finally went to Anuv Jain's concert!! Tedx together and trip together!! And what not oh my godddd 
 And I am now excited for 2027!!!!!!!! 
