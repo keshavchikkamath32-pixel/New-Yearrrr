@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&display=swap');
 *{box-sizing:border-box}
 :root{color-scheme:light;--paper:#e9e6df;--ink:#262522}
 body{margin:0;min-height:100svh;display:grid;place-items:center;padding:20px 14px;background:radial-gradient(ellipse at 20% 10%,rgba(255,255,255,.65),transparent 42%),var(--paper);color:var(--ink);font-family:Georgia,"Times New Roman",serif}
@@ -10,13 +11,21 @@ body{margin:0;min-height:100svh;display:grid;place-items:center;padding:20px 14p
 .card-face{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden;border:1px solid rgba(30,30,30,.16);border-radius:5px;background:#f3f0e9;box-shadow:0 18px 45px rgba(30,27,22,.18),0 3px 8px rgba(30,27,22,.10);backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .card-front img{display:block;width:100%;height:100%;object-fit:cover}
 .tap-label{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);padding:8px 13px;border-radius:30px;background:rgba(24,24,24,.82);color:white;font:700 10px/1 Arial,sans-serif;letter-spacing:.16em;white-space:nowrap}
-.card-back{transform:rotateY(180deg);padding:clamp(18px,5vw,34px);background:repeating-linear-gradient(0deg,transparent 0 31px,rgba(80,75,65,.055) 32px),#f7f4ed}
-.letter-paper{position:relative;z-index:1;width:100%;height:100%;display:flex;flex-direction:column;align-items:flex-start;overflow:auto;padding:clamp(8px,2vw,18px);color:#302e2a;text-align:left;background:rgba(247,244,237,.91);border-radius:3px}
-.letter-date{margin-bottom:28px;font:12px/1.5 Arial,sans-serif;color:#777168}
-.letter-content{width:100%;white-space:pre-wrap;overflow-wrap:anywhere;font:clamp(20px,5.1vw,27px)/1.48 "Caveat","Segoe Print","Bradley Hand",cursive}
-.signature{margin-top:28px;font:clamp(22px,5.5vw,28px)/1.3 "Caveat","Segoe Print","Bradley Hand",cursive}
+.card-back{transform:rotateY(180deg);display:grid;grid-template-columns:58px minmax(0,1fr) 58px;align-items:center;column-gap:8px;padding:12px;background:repeating-linear-gradient(0deg,transparent 0 31px,rgba(80,75,65,.055) 32px),#f7f4ed}
+.letter-paper{grid-column:2;grid-row:1;position:relative;z-index:1;width:100%;min-width:0;height:100%;min-height:0;display:flex;flex-direction:column;align-items:flex-start;overflow:auto;padding:12px 8px;color:#302e2a;text-align:left;background:rgba(247,244,237,.94);border-radius:3px}
+.letter-date{margin-bottom:22px;font:12px/1.5 Arial,sans-serif;color:#777168}
+.letter-content{width:100%;min-width:0;white-space:pre-wrap;overflow-wrap:anywhere;font:clamp(21px,5.2vw,28px)/1.4 "Caveat","Segoe Print","Bradley Hand",cursive}
+.signature{margin-top:24px;font:clamp(23px,5.5vw,30px)/1.3 "Caveat","Segoe Print","Bradley Hand",cursive}
+.floating-greeting{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:56px;height:76px;padding:8px 3px 6px;border-radius:50% 50% 46% 46%;background:radial-gradient(circle at 32% 24%,rgba(255,255,255,.95),transparent 24%),linear-gradient(135deg,#d8d5ce,#aaa69e 58%,#858078);box-shadow:inset -5px -6px 10px rgba(40,38,34,.16),0 5px 10px rgba(40,38,34,.13);color:#34322e;text-align:center;font:700 7.5px/1.25 Arial,sans-serif;letter-spacing:.015em;animation:balloon-float 3.8s ease-in-out infinite}
+.floating-greeting b{font-size:10px;line-height:1.1}
+.floating-greeting::before{content:"";position:absolute;bottom:-5px;left:calc(50% - 4px);width:8px;height:8px;background:#aaa69e;transform:rotate(45deg);border-radius:1px}
+.floating-greeting::after{content:"";position:absolute;top:calc(100% + 5px);left:50%;height:34px;border-left:1px solid rgba(90,86,78,.65)}
+.greeting-left{grid-column:1;grid-row:1;animation-delay:-1.4s}
+.greeting-right{grid-column:3;grid-row:1;animation-delay:-2.7s}
+@keyframes balloon-float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-9px) rotate(2deg)}}
 .footer-note{margin-top:2px}
 .replay{border:1px solid #777168;border-radius:30px;padding:10px 16px;background:transparent;color:var(--ink);font:12px Arial,sans-serif;cursor:pointer}
-@media(prefers-reduced-motion:reduce){.card-inner{transition:none}}
 .new-year-heading{display:block;width:100%;margin:0 0 24px;padding-bottom:12px;border-bottom:1px solid rgba(48,46,42,.2);font:700 clamp(19px,5vw,25px)/1.2 Arial,sans-serif;letter-spacing:.015em;color:#302e2a}
 .new-year-heading span{display:block;margin-top:4px;font:400 clamp(27px,7vw,36px)/1 Georgia,"Times New Roman",serif;letter-spacing:.08em}
+@media(max-width:380px){.card-back{grid-template-columns:44px minmax(0,1fr) 44px;column-gap:5px;padding:8px}.floating-greeting{width:42px;height:62px;font-size:6px}.floating-greeting b{font-size:8px}.letter-paper{padding:10px 5px}.letter-content{font-size:21px}}
+@media(prefers-reduced-motion:reduce){.card-inner,.floating-greeting{transition:none;animation:none}}
