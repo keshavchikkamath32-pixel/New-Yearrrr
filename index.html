@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#e9e6df">
+<title>A little year-end surprise</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="page">
+  <p class="eyebrow">A LITTLE YEAR-END SURPRISE</p>
+  <p class="hint" id="hint">Tap the card to turn it over</p>
+  <button class="card-scene" id="card" type="button" aria-label="Turn the card over">
+    <span class="card-inner">
+      <span class="card-face card-front">
+        <img src="front-card.webp" alt="Year-end memory collage">
+        <span class="tap-label">TAP TO OPEN</span>
+      </span>
+      <span class="card-face card-back">
+        <span class="letter-paper">
+          <span class="letter-date" id="letterDate"></span>
+          <span class="letter-content" id="letterContent"></span>
+          <span class="signature" id="letterSignature"></span>
+        </span>
+      </span>
+    </span>
+  </button>
+  <p class="footer-note">Made with memories.</p>
+  <button class="replay" id="replay" type="button" hidden>Turn the card back</button>
+</main>
+<script src="letter.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
