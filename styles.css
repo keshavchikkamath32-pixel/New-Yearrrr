@@ -30,14 +30,19 @@ body{margin:0;min-height:100svh;display:grid;place-items:center;padding:20px 14p
 @media(max-width:380px){.card-back{grid-template-columns:44px minmax(0,1fr) 44px;column-gap:5px;padding:8px}.floating-greeting{width:42px;height:62px;font-size:6px}.floating-greeting b{font-size:8px}.letter-paper{padding:10px 5px}.letter-content{font-size:21px}}
 @media(prefers-reduced-motion:reduce){.card-inner,.floating-greeting{transition:none;animation:none}}
 
-/* Full-screen floating New Year typography, kept behind the card */
-body{position:relative;isolation:isolate;overflow-x:hidden}
-.letter-sky{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;user-select:none}
-.sky-letter{position:absolute;left:var(--x);top:var(--y);display:block;transform:translate(-50%,-50%);font-family:Georgia,"Times New Roman",serif;font-size:clamp(42px,8.5vw,116px);font-weight:700;line-height:1;color:#77736c;opacity:.19;text-shadow:1px 2px 0 rgba(255,255,255,.8),0 8px 18px rgba(40,38,34,.12);animation:sky-drift 7s ease-in-out infinite;animation-delay:calc(var(--x) * -0.07s);will-change:transform}
-.sky-letter:nth-child(3n){font-family:"Caveat",cursive;font-weight:600;font-size:clamp(50px,9vw,126px);opacity:.22}
-.sky-letter:nth-child(3n + 1){opacity:.14}
-.sky-letter:nth-child(4n){animation-duration:9s}
+
+/* Readable, ordered floating New Year typography */
+.letter-sky{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:5vh 3vw 4vh}
+.sky-word{display:flex;align-items:center;justify-content:center;gap:clamp(5px,1.25vw,20px);width:100%;white-space:nowrap;color:#625e57;font-family:Georgia,"Times New Roman",serif;font-weight:700;line-height:1;text-shadow:1px 2px 0 rgba(255,255,255,.75),0 8px 22px rgba(40,38,34,.10)}
+.sky-word span{display:inline-block;opacity:.23;animation:ordered-letter-float 4.8s ease-in-out infinite;animation-delay:calc(var(--n,0) * -.31s);will-change:transform}
+.sky-happy{font-size:clamp(44px,9vw,126px);letter-spacing:.035em}
+.sky-new-year{font-size:clamp(34px,7.1vw,98px);letter-spacing:.025em}
+.sky-year{font-size:clamp(48px,9vw,124px);letter-spacing:.16em}
+.sky-word span:nth-child(2n){animation-duration:5.6s}
+.sky-word span:nth-child(3n){animation-duration:4.2s}
+.sky-word span:nth-child(1){--n:1}.sky-word span:nth-child(2){--n:2}.sky-word span:nth-child(3){--n:3}.sky-word span:nth-child(4){--n:4}.sky-word span:nth-child(5){--n:5}.sky-word span:nth-child(6){--n:6}.sky-word span:nth-child(7){--n:7}.sky-word span:nth-child(8){--n:8}
+.sky-word i{display:inline-block;width:clamp(10px,2vw,28px)}
+@keyframes ordered-letter-float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-13px) rotate(2deg)}}
 .page{position:relative;z-index:1}
-@keyframes sky-drift{0%,100%{transform:translate(-50%,-50%) rotate(-8deg)}50%{transform:translate(-50%,calc(-50% - 18px)) rotate(8deg)}}
-@media(max-width:600px){.sky-letter{font-size:clamp(32px,11vw,62px);opacity:.16}.sky-letter:nth-child(3n){font-size:clamp(38px,12vw,70px)}}
-@media(prefers-reduced-motion:reduce){.sky-letter{animation:none}}
+@media(max-width:600px){.letter-sky{padding:7vh 2vw 6vh}.sky-happy{font-size:clamp(36px,10vw,64px);gap:2vw}.sky-new-year{font-size:clamp(25px,7.5vw,48px);gap:1.2vw}.sky-year{font-size:clamp(42px,12vw,70px)}}
+@media(prefers-reduced-motion:reduce){.sky-word span{animation:none}}
