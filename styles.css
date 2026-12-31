@@ -29,3 +29,15 @@ body{margin:0;min-height:100svh;display:grid;place-items:center;padding:20px 14p
 .new-year-heading span{display:block;margin-top:4px;font:400 clamp(27px,7vw,36px)/1 Georgia,"Times New Roman",serif;letter-spacing:.08em}
 @media(max-width:380px){.card-back{grid-template-columns:44px minmax(0,1fr) 44px;column-gap:5px;padding:8px}.floating-greeting{width:42px;height:62px;font-size:6px}.floating-greeting b{font-size:8px}.letter-paper{padding:10px 5px}.letter-content{font-size:21px}}
 @media(prefers-reduced-motion:reduce){.card-inner,.floating-greeting{transition:none;animation:none}}
+
+/* Full-screen floating New Year typography, kept behind the card */
+body{position:relative;isolation:isolate;overflow-x:hidden}
+.letter-sky{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;user-select:none}
+.sky-letter{position:absolute;left:var(--x);top:var(--y);display:block;transform:translate(-50%,-50%);font-family:Georgia,"Times New Roman",serif;font-size:clamp(42px,8.5vw,116px);font-weight:700;line-height:1;color:#77736c;opacity:.19;text-shadow:1px 2px 0 rgba(255,255,255,.8),0 8px 18px rgba(40,38,34,.12);animation:sky-drift 7s ease-in-out infinite;animation-delay:calc(var(--x) * -0.07s);will-change:transform}
+.sky-letter:nth-child(3n){font-family:"Caveat",cursive;font-weight:600;font-size:clamp(50px,9vw,126px);opacity:.22}
+.sky-letter:nth-child(3n + 1){opacity:.14}
+.sky-letter:nth-child(4n){animation-duration:9s}
+.page{position:relative;z-index:1}
+@keyframes sky-drift{0%,100%{transform:translate(-50%,-50%) rotate(-8deg)}50%{transform:translate(-50%,calc(-50% - 18px)) rotate(8deg)}}
+@media(max-width:600px){.sky-letter{font-size:clamp(32px,11vw,62px);opacity:.16}.sky-letter:nth-child(3n){font-size:clamp(38px,12vw,70px)}}
+@media(prefers-reduced-motion:reduce){.sky-letter{animation:none}}
